@@ -1291,11 +1291,17 @@ function findCo(pj,cid){for(const sp of allSops(pj)){const c=(sp.cos||[]).find(x
 function analysisListHTML(pid,sop){
   const records=sop?.analyses||[];
   if(!records.length) return "";
-  return `<div style="margin-top:16px">
-    <div class="h2" style="margin:0 0 8px">SOP 推演记录</div>
+  const groups=new Map();
+  records.forEach((record,index)=>{
+    const category=record.category||"SOP 推演记录";
+    if(!groups.has(category)) groups.set(category,[]);
+    groups.get(category).push({record,index});
+  });
+  return [...groups].map(([category,items])=>`<div style="margin-top:16px">
+    <div class="h2" style="margin:0 0 8px">${esc(category)}</div>
     <div class="tbl sm"><table>
       <thead><tr><th scope="col">名称</th><th scope="col" style="width:26%">详细</th></tr></thead>
-      <tbody>${records.map((record,index)=>{
+      <tbody>${items.map(({record,index})=>{
         const arg=`${esc(pid)}|${index}`;
         return `<tr class="tap" data-go="analysis" data-arg="${arg}">
           <td><b>${esc(record.title)}</b></td>
@@ -1303,7 +1309,7 @@ function analysisListHTML(pid,sop){
         </tr>`;
       }).join("")}</tbody>
     </table></div>
-  </div>`;
+  </div>`).join("");
 }
 
 function analysisPage(){
