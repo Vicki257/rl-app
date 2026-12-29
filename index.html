@@ -33,6 +33,22 @@ html[data-theme="light"]{
 html[data-theme="light"] .nd.drag{box-shadow:0 8px 20px rgba(0,0,0,.12)}
 html[data-theme="light"] .sheet{background:rgba(0,0,0,.28)}
 
+/* 今日页：保留白天的原设计，夜间卡片与全局文字颜色配套。 */
+.today-new{
+  --today-change-bg:linear-gradient(130deg,#302719 0%,#211e17 70%,#1a1a17 100%);
+  --today-focus-bg:linear-gradient(125deg,#1a1a17 15%,#302719 100%);
+  --today-method-bg:linear-gradient(115deg,#1a1a17,#2b2418);
+  --today-explore-bg:linear-gradient(125deg,#1a1a17,#272219);
+  --today-border:#514630;--today-heading:var(--accent);
+}
+html[data-theme="light"] .today-new{
+  --today-change-bg:linear-gradient(130deg,#fbefd0 0%,#fffdf8 70%,#fff 100%);
+  --today-focus-bg:linear-gradient(125deg,#fffefa 15%,#fbf3df 100%);
+  --today-method-bg:linear-gradient(115deg,#fffefa,#fbf2dc);
+  --today-explore-bg:linear-gradient(125deg,#fffefa,#fbf5e8);
+  --today-border:#e7d9b6;--today-heading:#8b6b15;
+}
+
 /* 正文统一：凡是「内容」——我写的、AI 写的——都用 --read，界面文字（按钮、标签、导航、元信息）才用 sans。
    这样一页里不会出现三四种字体。公式和手算还是等宽，那是它该用的。 */
 .kv .v,.line3 .txt,.sub,.evi,.dtl,.pain p,.recall .w,.how,.judge,.q,.sop .tx,.nd .q,.fn .q,
@@ -828,7 +844,7 @@ function openListHTML(){
   const selected=options.includes(S.ost)?S.ost:options[0];
   const hit=P.rows.map((r,i)=>({r,i})).filter(o=>o.r.f===selected)
     .sort((a,b)=>(priNum(b.r)-priNum(a.r))||String(b.r.date||"").localeCompare(String(a.r.date||"")));
-  return `<details id="explore-details" class="card" style="padding:18px 20px;border:1px solid #e7d9b6;background:linear-gradient(125deg,#fffefa,#fbf5e8)">
+  return `<details id="explore-details" class="card" style="padding:18px 20px;border:1px solid var(--today-border);background:var(--today-explore-bg)">
     <summary style="cursor:pointer;font-weight:700;color:var(--ink)">◈ 值得探索的方向 <span class="meta" style="font-weight:400">· 按需展开</span></summary>
     <div style="margin-top:16px">
       <div class="row" style="gap:7px;flex-wrap:wrap;padding:0 0 14px">
@@ -860,7 +876,7 @@ function today(){
   const idx=P.rows.indexOf(focus),startArg=idx>=0?`${esc(focus.date)}|${idx}|${esc(id)}`:"";
   return `<div class="body today-new">
     ${S.focusWarning?`<div class="banner bd">${esc(S.focusWarning)}</div>`:""}
-    <section class="card" style="padding:24px 22px 20px;background:linear-gradient(130deg,#fbefd0 0%,#fffdf8 70%,#fff 100%);border:1px solid #e7d9b6;border-top:4px solid #d5ac54">
+    <section class="card" style="padding:24px 22px 20px;background:var(--today-change-bg);border:1px solid var(--today-border);border-top:4px solid #d5ac54">
       <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:14px">
         <div class="h2" style="margin:0;color:var(--accent)">✧ 我的世界已经发生的变化</div>
         <span style="font-size:21px;color:var(--accent)">✦</span>
@@ -875,13 +891,13 @@ function today(){
       <h1 class="h1" style="font-size:25px">今天</h1>
       <span class="chip tap" data-go="project" tabindex="0">${esc(P.project.name)} ›</span>
     </div>
-    <section class="card" style="padding:22px 20px;background:linear-gradient(125deg,#fffefa 15%,#fbf3df 100%);border:1px solid #e7d9b6;border-top:3px solid #d5ac54">
-      ${focus?.todayTitle?"":`<div class="h2" style="margin:0 0 12px;color:#8b6b15">⚒ 接下来我想创造什么？</div>`}
+    <section class="card" style="padding:22px 20px;background:var(--today-focus-bg);border:1px solid var(--today-border);border-top:3px solid #d5ac54">
+      ${focus?.todayTitle?"":`<div class="h2" style="margin:0 0 12px;color:var(--today-heading)">⚒ 接下来我想创造什么？</div>`}
       <p class="q" style="font-size:18px;line-height:1.65;margin:0 0 12px;overflow-wrap:anywhere;word-break:normal;white-space:pre-wrap">${focus?esc(focus.q):"当前认知无法唯一定位，请重新选择今日焦点"}</p>
       ${focus?.todayTitle?"":`<div class="small" style="margin-bottom:16px">由你与 AI 讨论后确认</div>`}
       <button class="btn" style="display:block;width:100%;max-width:100%;padding:12px 16px;text-align:center;background:linear-gradient(100deg,#a88729,#80620f);color:#fff;border:0;border-radius:12px" data-go="${startArg?"row":"project"}" ${startArg?`data-arg="${startArg}"`:`data-arg="${esc(id)}"`}>开始 ›</button>
     </section>
-    <div class="card" style="padding:16px 18px;background:linear-gradient(115deg,#fffefa,#fbf2dc);border:1px solid #e7d9b6">
+    <div class="card" style="padding:16px 18px;background:var(--today-method-bg);border:1px solid var(--today-border)">
       <div class="row" style="gap:12px;align-items:center;flex-wrap:wrap">
         <div style="flex:1;min-width:190px"><b style="font-size:15px">五步共创 · 先质疑，再行动</b><div class="small">和 AI 逐条检查需求、合并同源瓶颈</div></div>
         <button class="chip" data-go="method" data-arg="m-184">打开提示词 ›</button>
@@ -995,7 +1011,7 @@ const PRI="优先程度";
 const projId=()=>{const a=String(S.arg||"").split("|");
   if(a[2]&&D.p[a[2]])return a[2];
   return (S.arg&&D.p[S.arg])?S.arg:cur()};
-const APPVER="v2026-11-26c";   // 改代码就改这里，页面会自己发现有新版
+const APPVER="v2026-12-30a";   // 改代码就改这里，页面会自己发现有新版
 const REALC="碰现实了吗";   // 迭代清单里那一列：这次改动是不是现实逼出来的
 function priNum(r){const v=String(r.cols?.[PRI]??"").trim();return v!==""&&!isNaN(v)?parseFloat(v):-1}
 const DONE={"够用了":1,"不做":2,"已确认":1,"已被推翻":2};   // 量化项目用后两个词
@@ -1859,7 +1875,11 @@ function mergeChain(from,to,name){
   return id;
 }
 // 拖两条认知相叠 → 选关系 → 取名 → 生成演化链。交互和已验收的 HTML 一致。
-let dragId=null,suppressClick=false;
+let dragId=null,suppressClick=false,cancelCogDrag=null;
+// 拖拽属于当前认知树页面，页面重绘或离开时必须清理。
+window.addEventListener("blur",()=>{if(cancelCogDrag)cancelCogDrag()});
+window.addEventListener("pagehide",()=>{if(cancelCogDrag)cancelCogDrag()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&cancelCogDrag)cancelCogDrag()});
 function bindCog(){
   const host=document.querySelector(".cog");if(!host)return;
   const tree=host.querySelector("#tree");
@@ -1906,8 +1926,15 @@ function bindCog(){
       ghost.style.transform="translate("+(x+14)+"px,"+(y+10)+"px)";
     };
     const hideGhost=()=>{if(ghost){ghost.remove();ghost=null}};
+    const cancel=()=>{
+      const d=drag;drag=null;
+      if(d)clearTimeout(d.timer);
+      clear();stopScroll();hideGhost();tree.classList.remove("nodrag-scroll");
+      if(d)try{if(d.el.hasPointerCapture(d.pid))d.el.releasePointerCapture(d.pid)}catch(e){}
+    };
+    cancelCogDrag=cancel;
     const begin=()=>{
-      if(!drag||drag.on)return;
+      if(!drag||drag.on||!tree.isConnected)return;
       drag.on=true;drag.el.classList.add("dragging");showGhost(drag.x,drag.y);
       // 进入拖动之后必须禁掉滚动：否则手指一动浏览器就当成滑页面，
       // 直接发 pointercancel 把这次拖动掐掉（手机上拖不动就是这个原因）。
@@ -1915,7 +1942,7 @@ function bindCog(){
       try{drag.el.setPointerCapture(drag.pid)}catch(e){}
     };
     tree.addEventListener("pointerdown",e=>{
-      if(e.button)return;                                  // 只认左键
+      if(drag||e.button)return;                            // 只认左键，避免多指覆盖当前拖拽
       const it=e.target.closest(".item");
       if(!it||!dragTarget(it.dataset.id))return;
       if(e.target.closest(".toggle"))return;               // 展开收起不参与拖动
@@ -1939,8 +1966,7 @@ function bindCog(){
     },{passive:false});
     const finish=e=>{
       if(!drag||e.pointerId!==drag.pid)return;
-      clearTimeout(drag.timer);
-      const d=drag;drag=null;clear();stopScroll();hideGhost();tree.classList.remove("nodrag-scroll");
+      const d=drag;cancel();
       if(!d.on||!d.moved)return;                           // 没真拖动过＝普通点击，交给原来的处理
       suppressClick=true;setTimeout(()=>suppressClick=false,50);   // 拖过就不再当成点开
       const el=document.elementFromPoint(e.clientX,e.clientY);
@@ -1961,8 +1987,9 @@ function bindCog(){
     tree.addEventListener("pointerup",finish);
     tree.addEventListener("pointercancel",e=>{if(drag&&e.pointerId===drag.pid){
       const was=drag.on;
-      clearTimeout(drag.timer);drag=null;clear();stopScroll();hideGhost();tree.classList.remove("nodrag-scroll");
+      cancel();
       if(was)toast("拖动被浏览器打断了，请再拖一次");}});
+    tree.addEventListener("lostpointercapture",e=>{if(drag&&e.pointerId===drag.pid)cancel()});
     // 拖完松手那一下不要再当成「点开这条认知」
     tree.addEventListener("click",e=>{if(suppressClick){e.preventDefault();e.stopPropagation();}},true);
   }
@@ -2537,6 +2564,7 @@ function system(){
 
 /* ============ 渲染 ============ */
 function render(){
+  if(cancelCogDrag){cancelCogDrag();cancelCogDrag=null}
   const a=$("#app");if(S.screen==="today"){const d=a.querySelector("#explore-details");if(d)S.exploreOpen=d.open}let h;
   if(!cfg.token||S.screen==="settings") h=settings();
   else if(S.loading&&!D.global) h=`<div class="center">读取数据中…</div>`;
